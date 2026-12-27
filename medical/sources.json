@@ -1,0 +1,12 @@
+{
+  "source": "TCGA Research Network LAML, 10.1056/NEJMoa1301689, via maftools.",
+  "retrieved_utc": "2026-12-27",
+  "terms": "Public TCGA summary data https://www.cancer.gov/tcga. Original MAF not redistributed.",
+  "method": "Build 37. Aggregate distinct specimens and pairs for the 15 most recurrent genes across seven selected annotation classes. No sample barcodes distributed.",
+  "downloads": {
+    "laml.gz": {
+      "url": "https://raw.githubusercontent.com/PoisonAlien/maftools/0d61807f9a9863adb9335cb45f4c771b1f4c69e3/inst/extdata/tcga_laml.maf.gz",
+      "sha256": "d102b071a052265b6f8ad7947bad1d58d3e3036fd17d6b274f7ea09a376cd6a0"
+    }
+  }
+}
