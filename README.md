@@ -1,5 +1,17 @@
 # Cancer Variant Annotation Pipeline
 
+## Acute myeloid leukemia · Recurrent alterations and co-occurrence
+
+FLT3 alterations occurred in 52 of 193 specimens represented in the public TCGA AML mutation file. Among 105 exploratory gene pairs, IDH2 and RUNX1 occurred together in seven specimens versus 1.66 expected under independence (adjusted P = 0.0295).
+
+[Study walkthrough and reproduction instructions](medical/README.md) · [Data](medical/data/) · [Results](medical/results/tables/)
+
+![How many specimens carry an alteration?](medical/results/figures/recurrence.png)
+
+---
+
+## Additional teaching material
+
 ## How many variants are represented?
 
 This synthetic table contains one annotation row per variant and transcript pair. A variant can have several transcript annotations. The example compares row counts with distinct variant counts.

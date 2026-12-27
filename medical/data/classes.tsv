@@ -1,0 +1,13 @@
+class	records	included
+5'Flank	3	0
+Frame_Shift_Del	52	1
+Frame_Shift_Ins	91	1
+IGR	5	0
+In_Frame_Del	10	1
+In_Frame_Ins	42	1
+Intron	8	0
+Missense_Mutation	1342	1
+Nonsense_Mutation	103	1
+RNA	10	0
+Silent	449	0
+Splice_Site	92	1
