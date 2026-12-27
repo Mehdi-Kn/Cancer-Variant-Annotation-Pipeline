@@ -1,37 +1,15 @@
 # Cancer Variant Annotation Pipeline
 
-## Acute myeloid leukemia · Recurrent alterations and co-occurrence
+## Worked examples
 
-FLT3 alterations occurred in 52 of 193 specimens represented in the public TCGA AML mutation file. Among 105 exploratory gene pairs, IDH2 and RUNX1 occurred together in seven specimens versus 1.66 expected under independence (adjusted P = 0.0295).
+| Example | Starting data | Results |
+|---|---|---|
+| [Acute myeloid leukemia](examples/acute-myeloid-leukemia/README.md) | TCGA mutation summaries for 193 specimens | [Figure guide](examples/acute-myeloid-leukemia/results/README.md) · [Tables](examples/acute-myeloid-leukemia/results/tables/) |
+| [Variant counting](examples/simulated-annotations/README.md) | Simulated transcript annotations | [Plot](examples/simulated-annotations/results/figures/annotations.png) · [Table](examples/simulated-annotations/results/tables/annotations.tsv) |
 
-[Study walkthrough and reproduction instructions](medical/README.md) · [Data](medical/data/) · [Results](medical/results/tables/)
+[Browse both examples](examples/) · [Medical genomics course](https://mehdi-kn.github.io/genomicslab/website/medical.html)
 
-![How many specimens carry an alteration?](medical/results/figures/recurrence.png)
-
----
-
-## Additional teaching material
-
-## How many variants are represented?
-
-This synthetic table contains one annotation row per variant and transcript pair. A variant can have several transcript annotations. The example compares row counts with distinct variant counts.
-
-![How many variants are represented?](results/figures/annotations.png)
-
-**Read the figure.** For missense annotations, five rows represent only three distinct variants. V01 also appears in the synonymous category. Adding the category counts would count V01 twice. Six distinct variants occur across all categories. Nothing in these simulated labels establishes a cancer association.
-
-**Try it.** Find V01 in the table. How many records remain if you retain one row per variant and consequence? Which information disappears?
-
-Run the example with base R 4.5 from the repository root. No network access is required.
-
-```bash
-Rscript --vanilla example.R
-Rscript --vanilla tests/example.R
-```
-
-[Example data](data/example/) · [Result table](results/tables/annotations.tsv) · [Code](example.R) · [Checks](tests/example.R)
-
-The automated checks cover this example only. The original workflow below has separate dependencies and has not been run end to end.
+The automated checks cover both examples. The original workflow below has separate requirements and has not been validated end to end here.
 
 This repository contains an R-based pipeline for annotating cancer genomic variants and analyzing their potential functional impacts. The pipeline integrates various bioinformatics tools and databases to provide comprehensive annotations, including the predicted effects of variants on protein function and their involvement in biological pathways.
 
@@ -161,10 +139,9 @@ Visualizations provide a clear, graphical representation of complex data, making
 ├── 3_predict_functional_impact.R    # Step 3: Predict functional impact of variants
 ├── 4_pathway_enrichment.R           # Step 4: Perform pathway enrichment analysis
 ├── 5_visualization.R                # Step 5: Visualize the results
-├── example.R                        # Offline counting demonstration
-├── data/example/                    # Synthetic records and provenance
-├── results/                         # Generated table and plot
-├── tests/                           # Checks for the example
+├── examples/
+│   ├── acute-myeloid-leukemia/
+│   └── simulated-annotations/
 ├── LICENSE                          # License file
 ├── README.md                        # Project documentation (this file)
 └── full_code.R                      # Single script for running the entire pipeline
