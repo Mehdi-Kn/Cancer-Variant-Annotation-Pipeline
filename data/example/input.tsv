@@ -1,0 +1,10 @@
+variant	transcript	consequence
+V01	T01	missense
+V01	T02	missense
+V01	T03	synonymous
+V02	T04	missense
+V02	T05	missense
+V03	T06	missense
+V04	T07	synonymous
+V05	T08	intronic
+V06	T09	intronic

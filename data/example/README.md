@@ -1,0 +1,1 @@
+The invented labels V01–V06 and T01–T09 represent variants and transcripts. Consequence categories are illustrative. No patient, genomic coordinate, clinical interpretation or real annotation call is included.

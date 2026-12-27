@@ -1,8 +1,25 @@
-Yes, adding the biological explanation under each step in the README can enhance the understanding of the workflow and provide more context. Here’s how you can structure the **README.md** with the biological explanations integrated under each step:
-
----
-
 # Cancer Variant Annotation Pipeline
+
+## How many variants are represented?
+
+This synthetic table contains one annotation row per variant and transcript pair. A variant can have several transcript annotations. The example compares row counts with distinct variant counts.
+
+![How many variants are represented?](results/figures/annotations.png)
+
+**Read the figure.** For missense annotations, five rows represent only three distinct variants. V01 also appears in the synonymous category. Adding the category counts would count V01 twice. Six distinct variants occur across all categories. Nothing in these simulated labels establishes a cancer association.
+
+**Try it.** Find V01 in the table. How many records remain if you retain one row per variant and consequence? Which information disappears?
+
+Run the example with base R 4.5 from the repository root. No network access is required.
+
+```bash
+Rscript --vanilla example.R
+Rscript --vanilla tests/example.R
+```
+
+[Example data](data/example/) · [Result table](results/tables/annotations.tsv) · [Code](example.R) · [Checks](tests/example.R)
+
+The automated checks cover this example only. The original workflow below has separate dependencies and has not been run end to end.
 
 This repository contains an R-based pipeline for annotating cancer genomic variants and analyzing their potential functional impacts. The pipeline integrates various bioinformatics tools and databases to provide comprehensive annotations, including the predicted effects of variants on protein function and their involvement in biological pathways.
 
@@ -80,26 +97,13 @@ install.packages(c("tidyverse", "ggplot2"))
 **Biological Explanation**:  
 Variant Call Format (VCF) files are used to store information about genomic variants, such as single nucleotide polymorphisms (SNPs), insertions, deletions, and other mutations. These variants can significantly impact gene function and contribute to cancer development and progression. Preparing the data involves placing the VCF file in the appropriate directory and ensuring it is indexed for efficient processing.
 
-### Step 2: Run the Annotation Script
-- Open R or RStudio and run the following command:
+### Step 2: Review the original scripts
 
-```r
-source("scripts/annotate_variants.R")
-```
+The numbered scripts and [full_code.R](full_code.R) are at the repository root. These are illustrative starting points. The original external annotation and enrichment steps have not been validated with a tumor cohort.
 
-- Modify the script if necessary to specify the correct file paths or reference genome version (e.g., "hg19" or "hg38").
+### Step 3: View results
 
-**Biological Explanation**:  
-Running the annotation script integrates variant data with external biological information. Using tools like Ensembl's Variant Effect Predictor (VEP), the script annotates each variant with its potential impact on gene function, coding sequences, and protein structures. This step is crucial for understanding the biological significance of each variant.
-
-### Step 3: View Results
-- **Annotated Variants**: The results will be saved as `annotated_variants.csv` in the `results/` directory.
-- **Visualizations**: Plots will be generated and saved in the `results/` directory, including:
-    - Distribution of variant consequences (`variant_consequences.png`).
-    - Pathway enrichment dot plot (`pathway_enrichment.png`).
-
-**Biological Explanation**:  
-The annotated variants provide detailed insights into each mutation's potential effects, such as whether a mutation is benign or deleterious. Visualizations, like bar plots of variant types or pathway enrichment plots, help interpret the data and reveal patterns that may indicate specific biological processes involved in cancer.
+The only checked results here are the simulated transcript counts linked above. They cannot classify the clinical significance of a variant.
 
 ---
 
@@ -145,6 +149,10 @@ Visualizations provide a clear, graphical representation of complex data, making
 ├── 3_predict_functional_impact.R    # Step 3: Predict functional impact of variants
 ├── 4_pathway_enrichment.R           # Step 4: Perform pathway enrichment analysis
 ├── 5_visualization.R                # Step 5: Visualize the results
+├── example.R                        # Offline counting demonstration
+├── data/example/                    # Synthetic records and provenance
+├── results/                         # Generated table and plot
+├── tests/                           # Checks for the example
 ├── LICENSE                          # License file
 ├── README.md                        # Project documentation (this file)
 └── full_code.R                      # Single script for running the entire pipeline
